@@ -6,7 +6,7 @@ import { Navbar } from './components/nav'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Footer from './components/footer'
-import { baseUrl } from './site'
+import { baseUrl, homeUrl } from './site'
 import { profile } from './data/profile'
 
 export const metadata: Metadata = {
@@ -38,6 +38,17 @@ export const metadata: Metadata = {
   },
 }
 
+/** Tells search engines and AI readers that this page and ferez96.com are one person. */
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: ['Duong Thai Minh', 'Ferez'],
+  url: homeUrl,
+  jobTitle: 'Senior Backend & Distributed Systems Engineer',
+  sameAs: [profile.github, profile.linkedin],
+}
+
 const cx = (...classes) => classes.filter(Boolean).join(' ')
 
 export default function RootLayout({
@@ -60,6 +71,10 @@ export default function RootLayout({
         <div className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
           <Navbar />
           <main>{children}</main>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          />
           <Footer />
           {/* These scripts are served by Vercel only; elsewhere they are a 404 */}
           {process.env.VERCEL && (

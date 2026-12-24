@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Dương Thái Minh',
   headline:
-    'Distributed Systems Engineer (Go) | Kubernetes, Microservices, High-Throughput Systems | End-to-End Ownership | AI-Augmented Development',
+    'Senior Backend & Distributed Systems Engineer. 7+ years in Go and Python, now building with AI and agent systems.',
   email: 'minh9a4@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ferez96',
   github: 'https://github.com/ferez96',
@@ -20,31 +20,13 @@ export const education = [
 ] as const
 
 export const career = {
-  jobSearchStatus: 'active' as const,
-  directionSummary: `Systems-level product delivery: own critical paths end-to-end in distributed environments; prioritize reliability, throughput, and maintainability; use AI (production ML paths, evaluation, developer tooling) to raise delivery performance and iteration speed—without abandoning strong backend/distributed foundations.`,
-  targetTitles: {
-    primary: 'Distributed Systems Engineer',
-    alsoConsider: [
-      'Staff Software Engineer (Distributed Systems / Platform)',
-      'Senior Software Engineer (Backend / Distributed Systems)',
-    ],
-  },
-  yearsExperienceBackend: '~7',
-  domains: ['Public Safety', 'Video Processing', 'Accounting & Finance'],
-  goalsPriority: [
-    'Maintain a stable income while advancing my professional growth',
-    'Stay close to my family and friends in Ho Chi Minh City',
-    'Safeguard and build upon my professional reputation and future opportunities',
-  ],
-  goalsSecondary: [
-    'Competitive Salary',
-    'Exceptional Career Growth',
-    'Technically Challenging Projects',
-    'Healthy Work-Life Balance',
-    'Positive Company Culture',
-  ],
-  workMode: 'Remote-first',
-  preferredLocation: 'Ho Chi Minh City, Vietnam',
+  directionSummary:
+    'I own and operate backend systems in production: diagnose them, migrate them and keep them running. At Axon that meant the services behind evidence markers and AI video redaction, across 10 production environments, on a platform serving 18,000+ law enforcement agencies. I bring AI into that work with the same bar: guardrails enforced by code and results that can be checked.',
+  lookingFor: 'Senior backend and distributed systems roles',
+  yearsExperienceBackend: '7+',
+  domains: ['Public Safety', 'Video Processing', 'Payroll', 'Accounting & Finance'],
+  workMode: 'Remote, or in Ho Chi Minh City',
+  relocation: 'Open to relocation',
 } as const
 
 export const skills = {
@@ -61,6 +43,7 @@ export const skills = {
   ],
   protocols: ['REST', 'gRPC', 'WebSocket'],
   datastores: [
+    'PostgreSQL',
     'Azure SQL',
     'MySQL',
     'Cassandra',
@@ -103,13 +86,26 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
+    company: 'GHN (Giao Hàng Nhanh)',
+    period: 'Jul 2026 – Oct 2026',
+    role: 'Senior Staff Engineer (Go)',
+    location: 'Ho Chi Minh City, Vietnam',
+    highlights: [
+      'Payroll and compensation systems, HR & Workforce team',
+      'Commission policy simulator, sole engineer from design through testing: built to show the payroll effect of a policy change before it runs, instead of working it out in Excel; Go, PostgreSQL, gRPC and OpenTelemetry, with a React and TypeScript frontend',
+      'Designed it with a deterministic mode from the start, so the calculation runs without an LLM and is built never to return a silently wrong number',
+    ],
+  },
+  {
     company: 'Axon',
     period: 'Mar 2022 – Dec 2025',
     role: 'Software Engineer II (Go)',
     highlights: [
-      '6+ microservices across 10 production environments, on a platform serving 18,000+ law enforcement agencies',
-      'Marker Management Service (Owner) — migrated Marker from monolith to standalone microservice on Kubernetes; consolidated legacy logic and data models; standardized REST APIs, migrated UI, deprecated legacy API; documentation and handoff with sign-off; change cycles cut from 2 weeks to hours',
-      'Face Re-identification (partial technical design lead) — co-led design for AI face detection and identity grouping; evaluated options with cost/load/storage estimates; defended approach to senior leadership; backend implementation with small team; shipped as part of Axon Top 5 Giant Leaps 2024',
+      'Backend services for evidence markers, AI video redaction and video rendering, across 10 production environments, on a platform serving 18,000+ law enforcement agencies',
+      'Kubernetes, Azure SQL, Cassandra, Redis, Kafka, ActiveMQ, Terraform, ArgoCD, Prometheus, Grafana, OpenTelemetry, Splunk',
+      'Marker Management Service (Owner) — migrated Marker from monolith to standalone microservice on Kubernetes with zero downtime; found that one screen hid two separate domains and consolidated only the one where five services wrote to the same data; standardized REST APIs, migrated UI, deprecated legacy API; documentation and handoff with sign-off',
+      'Face Re-identification (partial technical design lead) — co-led design for AI face detection and identity grouping; evaluated options with cost/load/storage estimates; defended the design in formal design review; backend implementation with small team; shipped as part of Axon Top 5 Giant Leaps 2024',
+      'Video render workers — worked with a senior engineer on a latency incident caused by CPU starvation among 140 pods; after the requests and limits were re-tuned, the CPU floor per pod under contention went from about 4.5 to 10 cores',
     ],
   },
   {
@@ -167,7 +163,7 @@ export const aiProducts: {
   {
     name: 'Agent harness',
     stack: 'Claude Code, Python, Go',
-    body: 'The system my coding agents run in: a crew of review agents, guardrails enforced by code instead of prompts, health checks that catch silent failures, and a Telegram bridge. Backed by 500+ tests.',
+    body: 'The system my coding agents run in: a crew of review agents, guardrails enforced by code instead of prompts, health checks that catch silent failures, and a Telegram bridge.',
   },
   {
     name: 'jarvis-agent',
@@ -189,10 +185,7 @@ export const aiProducts: {
 
 export const honors = [
   'Vietnam Informatics Olympiad 2017 — First Prize',
-  'ACM-ICPC 2017 — Vietnam National Rank 72; Asia HCMC Regional Rank 46',
   'ACM-ICPC 2016 — Vietnam National Rank 19; Asia Nha Trang Regional Rank 38',
-  'Vietnam Informatics Olympiad 2014 — Honorable Mention',
-  'Vietnam National Young Informatics Contest 2011 — Second Prize',
 ] as const
 
 export const portfolioRepoUrl = 'https://github.com/ferez96/portfolio'
