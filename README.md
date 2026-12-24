@@ -1,6 +1,8 @@
 # Portfolio
 
-Next.js site for an independent backend practice. Case studies and notes live as MDX under `app/work/posts/`.
+One-page Next.js site, exported as static HTML and served at <https://ferez96.com/portfolio/>.
+
+All the text lives in `app/data/profile.ts`. Edit that file to change roles, projects or skills.
 
 ## Setup
 
@@ -11,10 +13,12 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Environment
+## Design
 
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to your production URL if it is not on Vercel (on Vercel, `VERCEL_URL` is used automatically when this is unset).
+Plain CSS in `app/global.css`, no framework. The colours and type match [the blog](https://github.com/ferez96/blog), so change the tokens in both places. Printing the page gives a CV layout.
+
+`public/og.png` is the link preview image. `public/about.html` and `public/work.html` forward the old URLs to the home page.
 
 ## Deploy
 
-Deploy on [Vercel](https://vercel.com) or any host that supports Next.js. The template originally came from [Vercel’s portfolio / blog example](https://github.com/vercel/examples/tree/main/solutions/blog).
+Pushing to `master` runs `.github/workflows/ci.yml`, which builds the site and publishes it to GitHub Pages. The public address is set in `app/site.ts`.

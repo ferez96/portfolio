@@ -1,10 +1,14 @@
+import Link from 'next/link'
+
+export const metadata = { title: 'Page not found' }
+
 export default function NotFound() {
   return (
-    <section>
-      <h1 className="mb-8 text-2xl font-semibold tracking-tighter">
-        404 - Page Not Found
-      </h1>
-      <p className="mb-4">The page you are looking for does not exist.</p>
+    <section className="intro">
+      <h1>Page not found</h1>
+      <p className="lead">
+        There is nothing at this address. <Link href="/">Go to the home page</Link>.
+      </p>
     </section>
   )
 }
