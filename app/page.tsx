@@ -1,4 +1,4 @@
-import { career, profile } from 'app/data/profile'
+import { aiProducts, career, profile } from 'app/data/profile'
 
 export default function Page() {
   return (
@@ -44,6 +44,34 @@ export default function Page() {
           GitHub
         </a>
       </div>
+      <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-cyan-50">
+        AI products I built for myself
+      </h2>
+      <ul className="mb-10 space-y-4 text-sm leading-relaxed">
+        {aiProducts.map((product) => (
+          <li key={product.name}>
+            <h3 className="font-semibold text-slate-900 dark:text-cyan-50">
+              {product.href ? (
+                <a
+                  className="underline decoration-cyan-400/60 hover:text-cyan-800 dark:hover:text-cyan-200"
+                  href={product.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {product.name}
+                </a>
+              ) : (
+                product.name
+              )}
+            </h3>
+            <p className="text-cyan-800/85 dark:text-cyan-400/85">
+              {product.stack}
+              {product.href ? '' : ' · private repository'}
+            </p>
+            <p className="text-slate-800 dark:text-cyan-50/90">{product.body}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

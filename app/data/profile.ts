@@ -88,6 +88,7 @@ export const skills = {
     'ML-backed features in production (integration, evaluation, operational concerns)',
     'Cost / load / latency trade-offs for AI pipelines',
     'Automation with AI and building agent systems',
+    'Claude Code (subagents, skills, hooks), MCP servers, semantic search',
     'AI-augmented development workflows (code review, iteration speed)',
   ],
 } as const
@@ -153,6 +154,36 @@ export const experience: ExperienceItem[] = [
     company: 'VNG (Zalo)',
     period: 'Jan 2018 – Mar 2018',
     role: 'Intern',
+  },
+]
+
+/** AI tools built for personal use. */
+export const aiProducts: {
+  name: string
+  stack: string
+  body: string
+  href?: string
+}[] = [
+  {
+    name: 'Agent harness',
+    stack: 'Claude Code, Python, Go',
+    body: 'The system my coding agents run in: a crew of review agents, guardrails enforced by code instead of prompts, health checks that catch silent failures, and a Telegram bridge. Backed by 500+ tests.',
+  },
+  {
+    name: 'jarvis-agent',
+    stack: 'Python, Chroma, MCP',
+    body: 'Retrieval over my own notes in Vietnamese and English. Indexing runs locally, access is read-only, and coding agents query it through MCP.',
+  },
+  {
+    name: 'repo-inspector',
+    stack: 'Python',
+    body: 'A code knowledge base where every claim cites its evidence in the source, so an answer can be checked instead of trusted.',
+  },
+  {
+    name: 'career-path',
+    stack: 'Claude plugin',
+    body: 'Five skills for running a software engineering job search from your own notes: profile, tailored CVs, application pipeline and company research.',
+    href: 'https://github.com/ferez96/career-path-2026',
   },
 ]
 
