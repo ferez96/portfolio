@@ -67,7 +67,7 @@ jobs:
       - name: Build static site (GitHub Pages paths)
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          NEXT_PUBLIC_SITE_URL: https://ferez96.com/portfolio
         run: pnpm build
 
       - name: Upload artifact
