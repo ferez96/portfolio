@@ -27,14 +27,12 @@ export default function Footer() {
       <ul className="font-sm mt-8 flex flex-col flex-wrap gap-x-4 gap-y-2 text-cyan-800/80 md:flex-row md:items-center dark:text-cyan-400/80">
         <li>
           <Link className={linkClass} href="/rss.xml">
-            <ArrowIcon />
-            <p className="ml-2 h-7">rss</p>
+            <p className="h-7">rss</p>
           </Link>
         </li>
         <li>
           <a className={linkClass} href={`mailto:${profile.email}`}>
-            <ArrowIcon />
-            <p className="ml-2 h-7">email</p>
+            <p className="h-7">email</p>
           </a>
         </li>
         <li>
