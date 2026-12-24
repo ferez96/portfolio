@@ -117,24 +117,10 @@ export default function AboutPage() {
         </p>
         <div className="text-sm space-y-4">
           <div>
-            <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Search status</h3>
+            <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Open to</h3>
             <p className="text-cyan-800/90 dark:text-cyan-300/85">
-              {career.jobSearchStatus === 'active' ? 'Actively searching' : career.jobSearchStatus}
-              {' · '}
-              {career.workMode} ·{' '}
-              {career.preferredLocation}
+              {career.lookingFor} · {career.workMode} · {career.relocation}
             </p>
-          </div>
-          <div>
-            <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Target titles</h3>
-            <p className="text-cyan-800/90 dark:text-cyan-300/85">
-              Primary: {career.targetTitles.primary}
-            </p>
-            <ul className="list-disc pl-5 mt-1 text-cyan-800/90 dark:text-cyan-300/85">
-              {career.targetTitles.alsoConsider.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
           </div>
           <div>
             <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Experience & domains</h3>
@@ -142,22 +128,6 @@ export default function AboutPage() {
               Backend-focused experience: {career.yearsExperienceBackend} years · Domains:{' '}
               {career.domains.join(', ')}
             </p>
-          </div>
-          <div>
-            <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Goals (priority)</h3>
-            <ul className="list-disc pl-5 text-cyan-800/90 dark:text-cyan-300/85">
-              {career.goalsPriority.map((g) => (
-                <li key={g}>{g}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Goals (secondary)</h3>
-            <ul className="list-disc pl-5 text-cyan-800/90 dark:text-cyan-300/85">
-              {career.goalsSecondary.map((g) => (
-                <li key={g}>{g}</li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>

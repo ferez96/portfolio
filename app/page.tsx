@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { aiProducts, career, profile } from 'app/data/profile'
 
 export default function Page() {
@@ -13,9 +14,7 @@ export default function Page() {
         {profile.location} · {profile.timezone.replace(/_/g, ' ')}
       </p>
       <p className="mb-6 text-sm text-cyan-800/85 dark:text-cyan-400/85">
-        {career.jobSearchStatus === 'active' ? 'Actively job searching' : `Status: ${career.jobSearchStatus}`}
-        {' · '}
-        {career.workMode}
+        Open to new roles · {career.workMode} · {career.relocation}
       </p>
       <p className="mb-8 text-sm leading-relaxed text-slate-800 dark:text-cyan-50/90">
         {career.directionSummary}
@@ -43,6 +42,12 @@ export default function Page() {
         >
           GitHub
         </a>
+        <Link
+          className="underline decoration-cyan-400/60 hover:text-cyan-800 dark:hover:text-cyan-200"
+          href="/about"
+        >
+          Experience and skills
+        </Link>
       </div>
       <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-cyan-50">
         AI products I built for myself
