@@ -6,7 +6,7 @@ import { Navbar } from './components/nav'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Footer from './components/footer'
-import { basePath, baseUrl } from './site'
+import { baseUrl } from './site'
 import { profile } from './data/profile'
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: profile.name,
     locale: 'en_US',
     type: 'website',
-    images: [{ url: `${baseUrl}${basePath}/og.svg` }],
+    images: [{ url: `${baseUrl}/og.png`, width: 1200, height: 630 }],
   },
   robots: {
     index: true,
@@ -57,13 +57,18 @@ export default function RootLayout({
       )}
     >
       <body className="antialiased max-w-xl mx-4 mt-8 lg:mx-auto">
-        <main className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
+        <div className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
           <Navbar />
-          {children}
+          <main>{children}</main>
           <Footer />
-          <Analytics />
-          <SpeedInsights />
-        </main>
+          {/* These scripts are served by Vercel only; elsewhere they are a 404 */}
+          {process.env.VERCEL && (
+            <>
+              <Analytics />
+              <SpeedInsights />
+            </>
+          )}
+        </div>
       </body>
     </html>
   )

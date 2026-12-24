@@ -1,4 +1,3 @@
-import { BlogPosts } from 'app/components/posts'
 import { career, profile } from 'app/data/profile'
 
 export default function Page() {
@@ -44,12 +43,6 @@ export default function Page() {
         >
           GitHub
         </a>
-      </div>
-      <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-cyan-50">
-        Selected work
-      </h2>
-      <div className="my-2">
-        <BlogPosts />
       </div>
     </section>
   )

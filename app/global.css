@@ -41,10 +41,6 @@
   }
 }
 
-html {
-  min-width: 360px;
-}
-
 /* Marks links that leave the site. Footer links already carry an arrow icon. */
 a[href^='http']:not(footer a)::after {
   content: '\2060\00a0\2197\fe0e';
