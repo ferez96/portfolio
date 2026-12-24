@@ -1,6 +1,6 @@
 # Portfolio
 
-Next.js site for an independent backend practice. Case studies and notes live as MDX under `app/work/posts/`.
+Next.js site for an independent backend practice. Writing lives on the blog at https://ferez96.com/blog/.
 
 ## Setup
 

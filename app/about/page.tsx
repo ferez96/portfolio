@@ -74,14 +74,6 @@ export default function AboutPage() {
           <li>
             <a
               className="underline decoration-cyan-400/60 hover:text-cyan-700 dark:hover:text-cyan-200"
-              href={`tel:${profile.phone.replace(/\s/g, '')}`}
-            >
-              {profile.phone}
-            </a>
-          </li>
-          <li>
-            <a
-              className="underline decoration-cyan-400/60 hover:text-cyan-700 dark:hover:text-cyan-200"
               href={profile.linkedin}
               rel="noopener noreferrer"
               target="_blank"
@@ -129,7 +121,7 @@ export default function AboutPage() {
             <p className="text-cyan-800/90 dark:text-cyan-300/85">
               {career.jobSearchStatus === 'active' ? 'Actively searching' : career.jobSearchStatus}
               {' · '}
-              target horizon {career.targetEmploymentHorizon} · {career.workMode} ·{' '}
+              {career.workMode} ·{' '}
               {career.preferredLocation}
             </p>
           </div>
@@ -143,26 +135,12 @@ export default function AboutPage() {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <p className="mt-1 text-cyan-800/90 dark:text-cyan-300/85">
-              Minimum acceptable: {career.targetTitles.minimumAcceptable}
-            </p>
           </div>
           <div>
             <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Experience & domains</h3>
             <p className="text-cyan-800/90 dark:text-cyan-300/85">
               Backend-focused experience: {career.yearsExperienceBackend} years · Domains:{' '}
               {career.domains.join(', ')}
-            </p>
-          </div>
-          <div>
-            <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Compensation (USD / month, gross)</h3>
-            <p className="text-cyan-800/90 dark:text-cyan-300/85">
-              Preferred: {career.desiredSalaryGrossUsdMonth.preferred} —{' '}
-              {career.desiredSalaryGrossUsdMonth.notePreferred}. Local minimum:{' '}
-              {career.desiredSalaryGrossUsdMonth.localMinimum}. Style:{' '}
-              {career.compensationStyle.replace(/_/g, ' ')} ·{' '}
-              {career.equityVsCash.replace(/_/g, ' ')} · Tax:{' '}
-              {career.taxHandling.replace(/_/g, ' ')}
             </p>
           </div>
           <div>
@@ -178,14 +156,6 @@ export default function AboutPage() {
             <ul className="list-disc pl-5 text-cyan-800/90 dark:text-cyan-300/85">
               {career.goalsSecondary.map((g) => (
                 <li key={g}>{g}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Deal breakers</h3>
-            <ul className="list-disc pl-5 text-cyan-800/90 dark:text-cyan-300/85">
-              {career.dealBreakers.map((d) => (
-                <li key={d}>{d}</li>
               ))}
             </ul>
           </div>

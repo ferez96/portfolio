@@ -1,5 +1,4 @@
-import { BlogPosts } from 'app/components/posts'
-import { career, profile } from 'app/data/profile'
+import { aiProducts, career, profile } from 'app/data/profile'
 
 export default function Page() {
   return (
@@ -16,7 +15,7 @@ export default function Page() {
       <p className="mb-6 text-sm text-cyan-800/85 dark:text-cyan-400/85">
         {career.jobSearchStatus === 'active' ? 'Actively job searching' : `Status: ${career.jobSearchStatus}`}
         {' · '}
-        Remote-first · Target horizon {career.targetEmploymentHorizon}
+        {career.workMode}
       </p>
       <p className="mb-8 text-sm leading-relaxed text-slate-800 dark:text-cyan-50/90">
         {career.directionSummary}
@@ -46,11 +45,33 @@ export default function Page() {
         </a>
       </div>
       <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-cyan-50">
-        Selected work
+        AI products I built for myself
       </h2>
-      <div className="my-2">
-        <BlogPosts />
-      </div>
+      <ul className="mb-10 space-y-4 text-sm leading-relaxed">
+        {aiProducts.map((product) => (
+          <li key={product.name}>
+            <h3 className="font-semibold text-slate-900 dark:text-cyan-50">
+              {product.href ? (
+                <a
+                  className="underline decoration-cyan-400/60 hover:text-cyan-800 dark:hover:text-cyan-200"
+                  href={product.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {product.name}
+                </a>
+              ) : (
+                product.name
+              )}
+            </h3>
+            <p className="text-cyan-800/85 dark:text-cyan-400/85">
+              {product.stack}
+              {product.href ? '' : ' · private repository'}
+            </p>
+            <p className="text-slate-800 dark:text-cyan-50/90">{product.body}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

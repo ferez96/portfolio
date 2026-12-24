@@ -4,10 +4,9 @@ export const profile = {
   headline:
     'Distributed Systems Engineer (Go) | Kubernetes, Microservices, High-Throughput Systems | End-to-End Ownership | AI-Augmented Development',
   email: 'minh9a4@gmail.com',
-  phone: '+84352408979',
   linkedin: 'https://www.linkedin.com/in/ferez96',
   github: 'https://github.com/ferez96',
-  location: 'Quận 7, Ho Chi Minh City, Vietnam',
+  location: 'Ho Chi Minh City, Vietnam',
   timezone: 'Asia/Ho_Chi_Minh',
   englishForWork: 'communication & collaboration',
 } as const
@@ -22,7 +21,6 @@ export const education = [
 
 export const career = {
   jobSearchStatus: 'active' as const,
-  targetEmploymentHorizon: '2026-05-31',
   directionSummary: `Systems-level product delivery: own critical paths end-to-end in distributed environments; prioritize reliability, throughput, and maintainability; use AI (production ML paths, evaluation, developer tooling) to raise delivery performance and iteration speed—without abandoning strong backend/distributed foundations.`,
   targetTitles: {
     primary: 'Distributed Systems Engineer',
@@ -30,7 +28,6 @@ export const career = {
       'Staff Software Engineer (Distributed Systems / Platform)',
       'Senior Software Engineer (Backend / Distributed Systems)',
     ],
-    minimumAcceptable: 'Mid-Senior Software Engineer',
   },
   yearsExperienceBackend: '~7',
   domains: ['Public Safety', 'Video Processing', 'Accounting & Finance'],
@@ -46,17 +43,8 @@ export const career = {
     'Healthy Work-Life Balance',
     'Positive Company Culture',
   ],
-  desiredSalaryGrossUsdMonth: {
-    preferred: '3000+',
-    notePreferred: 'Higher if globally competitive pay scale',
-    localMinimum: '2500',
-  },
-  compensationStyle: 'salary_first',
-  equityVsCash: 'prefer_cash',
-  taxHandling: 'self_managed_with_authorities',
   workMode: 'Remote-first',
   preferredLocation: 'Ho Chi Minh City, Vietnam',
-  dealBreakers: ['Outsourcing-only / body-shop slavery arrangements'],
 } as const
 
 export const skills = {
@@ -99,6 +87,8 @@ export const skills = {
   productionAiAndTooling: [
     'ML-backed features in production (integration, evaluation, operational concerns)',
     'Cost / load / latency trade-offs for AI pipelines',
+    'Automation with AI and building agent systems',
+    'Claude Code (subagents, skills, hooks), MCP servers, semantic search',
     'AI-augmented development workflows (code review, iteration speed)',
   ],
 } as const
@@ -115,17 +105,19 @@ export const experience: ExperienceItem[] = [
   {
     company: 'Axon',
     period: 'Mar 2022 – Dec 2025',
-    role: 'Software Engineer',
+    role: 'Software Engineer II (Go)',
     highlights: [
-      'Marker Management Service (Owner) — migrated Marker from monolith to standalone microservice on Kubernetes; consolidated legacy logic and data models; standardized REST APIs, migrated UI, deprecated legacy API; documentation and handoff with sign-off',
+      '6+ microservices across 10 production environments, on a platform serving 18,000+ law enforcement agencies',
+      'Marker Management Service (Owner) — migrated Marker from monolith to standalone microservice on Kubernetes; consolidated legacy logic and data models; standardized REST APIs, migrated UI, deprecated legacy API; documentation and handoff with sign-off; change cycles cut from 2 weeks to hours',
       'Face Re-identification (partial technical design lead) — co-led design for AI face detection and identity grouping; evaluated options with cost/load/storage estimates; defended approach to senior leadership; backend implementation with small team; shipped as part of Axon Top 5 Giant Leaps 2024',
     ],
   },
   {
     company: 'Teko',
     period: 'Sep 2019 – Jan 2022',
-    role: 'Software Engineer',
+    role: 'Backend Engineer (Go / Python)',
     highlights: [
+      'Invoice calculation for millions of orders, financial transaction processing and finance document management',
       'Developed Finance Management Service (Python Flask) and Billing Service (Golang)',
       'Implemented APIs per cross-service contracts; large-scale financial data for reporting and billing',
     ],
@@ -145,7 +137,8 @@ export const experience: ExperienceItem[] = [
   {
     company: 'VNG (Zalo)',
     period: 'Jan 2019 – May 2019',
-    role: 'Associate Software Developer',
+    role: 'Associate Software Developer (Java / C++)',
+    highlights: ['Internal JVM profiling library for APM and dashboard visualization'],
   },
   {
     company: "Ho Chi Minh University of Technology's Olympiad in Informatics Team",
@@ -161,6 +154,36 @@ export const experience: ExperienceItem[] = [
     company: 'VNG (Zalo)',
     period: 'Jan 2018 – Mar 2018',
     role: 'Intern',
+  },
+]
+
+/** AI tools built for personal use. */
+export const aiProducts: {
+  name: string
+  stack: string
+  body: string
+  href?: string
+}[] = [
+  {
+    name: 'Agent harness',
+    stack: 'Claude Code, Python, Go',
+    body: 'The system my coding agents run in: a crew of review agents, guardrails enforced by code instead of prompts, health checks that catch silent failures, and a Telegram bridge. Backed by 500+ tests.',
+  },
+  {
+    name: 'jarvis-agent',
+    stack: 'Python, Chroma, MCP',
+    body: 'Retrieval over my own notes in Vietnamese and English. Indexing runs locally, access is read-only, and coding agents query it through MCP.',
+  },
+  {
+    name: 'repo-inspector',
+    stack: 'Python',
+    body: 'A code knowledge base where every claim cites its evidence in the source, so an answer can be checked instead of trusted.',
+  },
+  {
+    name: 'career-path',
+    stack: 'Claude plugin',
+    body: 'Five skills for running a software engineering job search from your own notes: profile, tailored CVs, application pipeline and company research.',
+    href: 'https://github.com/ferez96/career-path-2026',
   },
 ]
 
