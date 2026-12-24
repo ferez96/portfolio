@@ -1,88 +1,69 @@
 import './global.css'
-import type { Metadata, Viewport } from 'next'
-import Link from 'next/link'
+import type { Metadata } from 'next'
+import { GeistSans } from 'geist/font/sans'
+import { GeistMono } from 'geist/font/mono'
+import { Navbar } from './components/nav'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { baseUrl } from './site'
+import Footer from './components/footer'
+import { basePath, baseUrl } from './site'
 import { profile } from './data/profile'
-
-const title = `${profile.name}, ${profile.title}`
-const ogImage = {
-  url: `${baseUrl}/og.png`,
-  width: 1200,
-  height: 630,
-  alt: title,
-}
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: { default: title, template: `%s | ${profile.name}` },
-  description: profile.description,
-  alternates: { canonical: `${baseUrl}/` },
+  title: {
+    default: profile.name,
+    template: `%s | ${profile.name}`,
+  },
+  description: profile.headline,
   openGraph: {
-    title,
-    description: profile.description,
-    url: `${baseUrl}/`,
+    title: profile.name,
+    description: profile.headline,
+    url: baseUrl,
     siteName: profile.name,
     locale: 'en_US',
     type: 'website',
-    images: [ogImage],
+    images: [{ url: `${baseUrl}${basePath}/og.svg` }],
   },
-  twitter: { card: 'summary_large_image', images: [ogImage] },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 }
 
-export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#faf7f0' },
-    { media: '(prefers-color-scheme: dark)', color: '#1a1815' },
-  ],
-}
+const cx = (...classes) => classes.filter(Boolean).join(' ')
 
-const nav = [
-  ['experience', 'Experience'],
-  ['projects', 'Projects'],
-  ['skills', 'Skills'],
-  ['background', 'Background'],
-] as const
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
-    <html lang="en">
-      <body>
-        <a className="skip" href="#main">
-          Skip to content
-        </a>
-        <header className="site-header">
-          <div className="inner">
-            <Link className="brand" href="/">
-              {profile.handle}
-            </Link>
-            <nav aria-label="Sections">
-              {nav.map(([id, label]) => (
-                <Link key={id} href={`/#${id}`}>
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </header>
-        <main id="main">{children}</main>
-        <footer className="site-footer">
-          <div className="inner">
-            <span>
-              © {new Date().getFullYear()} {profile.name}
-            </span>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </div>
-        </footer>
-        {/* These scripts only exist on Vercel; on GitHub Pages they 404. */}
-        {process.env.VERCEL && (
-          <>
-            <Analytics />
-            <SpeedInsights />
-          </>
-        )}
+    <html
+      lang="en"
+      className={cx(
+        'min-h-screen',
+        'bg-gradient-to-b from-cyan-50 via-sky-50/90 to-cyan-100/40 text-slate-900',
+        'dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950/30 dark:text-cyan-50',
+        GeistSans.variable,
+        GeistMono.variable
+      )}
+    >
+      <body className="antialiased max-w-xl mx-4 mt-8 lg:mx-auto">
+        <main className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
+          <Navbar />
+          {children}
+          <Footer />
+          <Analytics />
+          <SpeedInsights />
+        </main>
       </body>
     </html>
   )
