@@ -87,6 +87,7 @@ export const skills = {
   productionAiAndTooling: [
     'ML-backed features in production (integration, evaluation, operational concerns)',
     'Cost / load / latency trade-offs for AI pipelines',
+    'Automation with AI and building agent systems',
     'AI-augmented development workflows (code review, iteration speed)',
   ],
 } as const
@@ -106,7 +107,7 @@ export const experience: ExperienceItem[] = [
     role: 'Software Engineer II (Go)',
     highlights: [
       '6+ microservices across 10 production environments, on a platform serving 18,000+ law enforcement agencies',
-      'Marker Management Service (Owner) — migrated Marker from monolith to standalone microservice on Kubernetes; consolidated legacy logic and data models; standardized REST APIs, migrated UI, deprecated legacy API; documentation and handoff with sign-off',
+      'Marker Management Service (Owner) — migrated Marker from monolith to standalone microservice on Kubernetes; consolidated legacy logic and data models; standardized REST APIs, migrated UI, deprecated legacy API; documentation and handoff with sign-off; change cycles cut from 2 weeks to hours',
       'Face Re-identification (partial technical design lead) — co-led design for AI face detection and identity grouping; evaluated options with cost/load/storage estimates; defended approach to senior leadership; backend implementation with small team; shipped as part of Axon Top 5 Giant Leaps 2024',
     ],
   },
