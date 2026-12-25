@@ -50,7 +50,7 @@ export default function Page() {
         </Link>
       </div>
       <h2 className="mb-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-cyan-50">
-        AI products I built for myself
+        AI product I built for myself
       </h2>
       <ul className="mb-10 space-y-4 text-sm leading-relaxed">
         {aiProducts.map((product) => (

@@ -161,21 +161,6 @@ export const aiProducts: {
   href?: string
 }[] = [
   {
-    name: 'Agent harness',
-    stack: 'Claude Code, Python, Go',
-    body: 'The system my coding agents run in: a crew of review agents, guardrails enforced by code instead of prompts, health checks that catch silent failures, and a Telegram bridge.',
-  },
-  {
-    name: 'jarvis-agent',
-    stack: 'Python, Chroma, MCP',
-    body: 'Retrieval over my own notes in Vietnamese and English. Indexing runs locally, access is read-only, and coding agents query it through MCP.',
-  },
-  {
-    name: 'repo-inspector',
-    stack: 'Python',
-    body: 'A code knowledge base where every claim cites its evidence in the source, so an answer can be checked instead of trusted.',
-  },
-  {
     name: 'career-path',
     stack: 'Claude plugin',
     body: 'Five skills for running a software engineering job search from your own notes: profile, tailored CVs, application pipeline and company research.',
