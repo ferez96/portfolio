@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Dương Thái Minh',
   headline:
-    'Senior Backend & Distributed Systems Engineer. 7+ years in Go and Python, now building with AI and agent systems.',
+    'Senior Backend & Distributed Systems Engineer. 7+ years in Go and Python, with AI as part of the work.',
   email: 'minh9a4@gmail.com',
   linkedin: 'https://www.linkedin.com/in/ferez96',
   github: 'https://github.com/ferez96',
@@ -21,7 +21,7 @@ export const education = [
 
 export const career = {
   directionSummary:
-    'I own and operate backend systems in production: diagnose them, migrate them and keep them running. At Axon that meant the services behind evidence markers and AI video redaction, across 10 production environments, on a platform serving 18,000+ law enforcement agencies. I bring AI into that work with the same bar: guardrails enforced by code and results that can be checked.',
+    'I own and operate backend systems in production: diagnose them, migrate them and keep them running. At Axon that meant the services behind evidence markers and AI video redaction, across 10 production environments, on a platform serving 18,000+ law enforcement agencies. I bring AI into that work with the same bar: results that can be checked.',
   lookingFor: 'Senior backend and distributed systems roles',
   yearsExperienceBackend: '7+',
   domains: ['Public Safety', 'Video Processing', 'Payroll', 'Accounting & Finance'],
@@ -70,9 +70,8 @@ export const skills = {
   productionAiAndTooling: [
     'ML-backed features in production (integration, evaluation, operational concerns)',
     'Cost / load / latency trade-offs for AI pipelines',
-    'Automation with AI and building agent systems',
-    'Claude Code (subagents, skills, hooks), MCP servers, semantic search',
     'AI-augmented development workflows (code review, iteration speed)',
+    'Agent tooling, personal use: Claude Code (subagents, skills, hooks), MCP servers',
   ],
 } as const
 
