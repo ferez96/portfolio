@@ -166,7 +166,7 @@ export default function AboutPage() {
               {job.highlights && job.highlights.length > 0 && (
                 <ul className="list-disc pl-5 space-y-2 text-slate-800 dark:text-cyan-50/88 leading-relaxed">
                   {job.highlights.map((h, i) => (
-                    <li key={i}>{h}</li>
+                    <li key={i} className="max-w-[33rem]">{h}</li>
                   ))}
                 </ul>
               )}
