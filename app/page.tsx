@@ -8,14 +8,20 @@ const outlineButton =
 export default function Page() {
   return (
     <>
-      <section className="mb-20 grid items-center gap-10 lg:grid-cols-[1fr_27rem] lg:gap-14">
-        <div>
+      {/* On phones the diagram comes right after the name, so the first screen is not only text */}
+      <section className="mb-20 grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_27rem] lg:grid-rows-[auto_1fr] lg:gap-y-6">
+        <div className="min-w-0 lg:pt-4">
           <h1 className="mb-4 text-4xl font-semibold leading-tight text-balance sm:text-5xl">
             {profile.name}
           </h1>
-          <p className="mb-6 max-w-[32rem] text-lg leading-relaxed text-teal sm:text-xl">
+          <p className="max-w-[32rem] text-lg leading-relaxed text-teal sm:text-xl">
             {profile.headline}
           </p>
+        </div>
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <OwnershipDiagram />
+        </div>
+        <div className="min-w-0">
           <p className="mb-6 max-w-[34rem] leading-relaxed">
             {career.directionSummary}
           </p>
@@ -25,7 +31,7 @@ export default function Page() {
           <p className="mb-8 text-sm text-muted">
             Open to new roles · {career.workMode} · {career.relocation}
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="actions">
             <a
               className="rounded-lg border border-teal bg-teal px-4 py-2 font-medium text-page hover:opacity-90"
               href={`mailto:${profile.email}`}
@@ -40,7 +46,6 @@ export default function Page() {
             </a>
           </div>
         </div>
-        <OwnershipDiagram />
       </section>
 
       <section className="mb-20">

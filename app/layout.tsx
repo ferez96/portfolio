@@ -72,7 +72,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="antialiased">
-        <div className="glass-edge" aria-hidden="true" />
+        <div className="glass-light" aria-hidden="true" />
         <div className="mx-auto w-[calc(100%-3rem)] max-w-5xl pt-12">
           <Navbar />
           <main>{children}</main>

@@ -58,14 +58,46 @@ a[href^='http']:not(footer a, [href^='https://ferez96.com'])::after {
   text-decoration-color: currentColor;
 }
 
-/* Ribbed glass across the top of every page */
-.glass-edge {
+/* The light of the ribbed glass on ferez96.com */
+.glass-light {
   position: absolute;
+  z-index: -1;
   inset: 0 0 auto;
-  height: 0.75rem;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent 30% 65%, rgba(20, 89, 95, 0.35)),
-    repeating-linear-gradient(90deg, #dff3f0 0 2px, #b7e0d9 7px, #96cbd4 15px, #5fa9a8 21px, #dff3f0 24px);
+  height: 42rem;
+  background: repeating-linear-gradient(112deg, transparent 0 3.5rem, #96cbd4 5.5rem, #b7e0d9 6.5rem, transparent 8rem 11rem);
+  -webkit-mask: linear-gradient(285deg, #000 5%, transparent 60%), linear-gradient(#000 50%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(285deg, #000 5%, transparent 60%) intersect, linear-gradient(#000 50%, transparent);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* The buttons form an even block, and go on one line only where all of them fit */
+:has(> .actions) {
+  container-type: inline-size;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(9.5rem, 34%), 1fr));
+  gap: 0.5rem;
+  max-width: 26rem;
+  text-align: center;
+}
+
+.actions > :first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@container (min-width: 26rem) {
+  .actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .actions > :first-child:nth-last-child(odd) {
+    grid-column: auto;
+  }
 }
 
 /* ---- Ownership diagram on the home page ---- */
