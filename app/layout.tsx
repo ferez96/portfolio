@@ -5,7 +5,7 @@ import { Navbar } from './components/nav'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Footer from './components/footer'
-import { baseUrl, homeUrl } from './site'
+import { basePath, baseUrl, homeUrl } from './site'
 import { profile } from './data/profile'
 
 export const metadata: Metadata = {
@@ -67,12 +67,19 @@ export default function RootLayout({
         GeistMono.variable
       )}
       suppressHydrationWarning
+      // Set here, because a stylesheet does not know the base path
+      style={
+        {
+          '--rosette': `url(${basePath}/rosette.svg?v=1)`,
+          '--waves': `url(${basePath}/waves.svg?v=1)`,
+        } as React.CSSProperties
+      }
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="antialiased">
-        <div className="glass-light" aria-hidden="true" />
+        <div className="note" aria-hidden="true" />
         <div className="mx-auto w-[calc(100%-3rem)] max-w-5xl pt-12">
           <Navbar />
           <main>{children}</main>

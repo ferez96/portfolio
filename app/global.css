@@ -1,18 +1,17 @@
 @import 'tailwindcss';
 
-/* Same palette as ferez96.com: Aqua Splash #96cbd4 and Healing Green #b7e0d9 on pale
-   stone. Both are too light for text on a light page, so text there uses deep teal. */
+/* Same palette as ferez96.com, inspired by the 500,000 dong note: aqua green running into peach
+   and straw yellow, indigo ink, and our own lathe-work patterns (public/rosette.svg, waves.svg).
+   Green is too light for text on a light page, so text there uses indigo. */
 @theme {
-  --color-page: light-dark(#f7f6f4, #0c1b1e);
-  --color-surface: light-dark(#ffffff, #11272a);
-  --color-ink: light-dark(#12292c, #e9f4f2);
-  --color-muted: light-dark(#4a6265, #a5c2c1);
-  --color-teal: light-dark(#14595f, #b7e0d9);
-  --color-line: light-dark(#d3dcda, #28474b);
-  --color-chip: light-dark(#e3f2ef, #15363a);
+  --color-page: light-dark(#f8f8f6, #101a2e);
+  --color-ink: light-dark(#16243f, #eaf1f5);
+  --color-muted: light-dark(#3f4f67, #b6c6d4);
+  --color-primary: light-dark(#24407a, #b7e0d9);
+  --color-line: light-dark(#d4dae0, #2c4060);
+  --color-chip: light-dark(#e1f1ee, #1d3350);
   --color-green: #b7e0d9;
-  --color-aqua: #96cbd4;
-  --color-glass: #0f2c30;
+  --color-indigo: #172a52;
   --font-family-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -31,11 +30,11 @@
 
 ::selection {
   background-color: #b7e0d9;
-  color: #12292c;
+  color: #16243f;
 }
 
 :is(a, button):focus-visible {
-  outline: 3px solid light-dark(#2c7a8c, #96cbd4);
+  outline: 3px solid light-dark(#2a6690, #f0cdb0);
   outline-offset: 3px;
 }
 
@@ -48,28 +47,71 @@ a[href^='http']:not(footer a, [href^='https://ferez96.com'])::after {
 
 .link {
   text-decoration: underline;
-  text-decoration-color: var(--color-aqua);
+  text-decoration-color: light-dark(#8fcfc6, #b7e0d9);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
 .link:hover {
-  color: var(--color-teal);
+  color: var(--color-primary);
   text-decoration-color: currentColor;
 }
 
-/* The light of the ribbed glass on ferez96.com */
-.glass-light {
+/* The colours and waves of the note behind the top of every page, fading into the paper */
+.note {
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
-  height: 42rem;
-  background: repeating-linear-gradient(112deg, transparent 0 3.5rem, #96cbd4 5.5rem, #b7e0d9 6.5rem, transparent 8rem 11rem);
-  -webkit-mask: linear-gradient(285deg, #000 5%, transparent 60%), linear-gradient(#000 50%, transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(285deg, #000 5%, transparent 60%) intersect, linear-gradient(#000 50%, transparent);
-  opacity: 0.3;
+  height: 44rem;
+  background: linear-gradient(
+    100deg,
+    light-dark(#b7e0d9, #17394a) 5%,
+    light-dark(#d9dfc9, #2a3447) 28%,
+    light-dark(#f2d7c2, #45343f) 48%,
+    light-dark(#ebe0c0, #3a3740) 62%,
+    light-dark(#b7e0d9, #17394a) 88%
+  );
+  -webkit-mask: linear-gradient(#000 35%, transparent);
+  mask: linear-gradient(#000 35%, transparent);
   pointer-events: none;
+}
+
+.note::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: light-dark(#24407a, #b7e0d9);
+  -webkit-mask: var(--waves) 0 0 / 15rem;
+  mask: var(--waves) 0 0 / 15rem;
+  opacity: 0.12;
+}
+
+/* A rosette cut off by the corner of its box */
+.rosette {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.rosette::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -11rem;
+  bottom: -13rem;
+  width: 24rem;
+  height: 24rem;
+  background: linear-gradient(120deg, #24407a 20%, #2a7f8c 50%, #b0603a 85%);
+  -webkit-mask: var(--rosette) center / contain no-repeat;
+  mask: var(--rosette) center / contain no-repeat;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+  .rosette::before {
+    opacity: 0.6;
+  }
 }
 
 /* The buttons form an even block, and go on one line only where all of them fit */
@@ -103,10 +145,14 @@ a[href^='http']:not(footer a, [href^='https://ferez96.com'])::after {
 /* ---- Ownership diagram on the home page ---- */
 
 .diagram {
-  background:
-    linear-gradient(200deg, rgba(183, 224, 217, 0.16), transparent 45%),
-    repeating-linear-gradient(90deg, rgba(183, 224, 217, 0.07) 0 1px, transparent 1px 1.5rem),
-    var(--color-glass);
+  background: linear-gradient(200deg, #2a4a80, transparent 55%), var(--color-indigo);
+}
+
+.diagram.rosette::before {
+  right: -9rem;
+  bottom: -11rem;
+  background: linear-gradient(120deg, #b7e0d9, #f0cdb0);
+  opacity: 0.2;
 }
 
 .diagram svg {
@@ -118,15 +164,15 @@ a[href^='http']:not(footer a, [href^='https://ferez96.com'])::after {
 .diagram text {
   font-family: var(--font-family-mono);
   font-size: 17px;
-  fill: #e9f4f2;
+  fill: #eaf1f5;
   text-anchor: middle;
   dominant-baseline: central;
 }
 
 .diagram rect,
 .diagram .store {
-  fill: #15363a;
-  stroke: #4b7f83;
+  fill: #203a6b;
+  stroke: #6f93c0;
   stroke-width: 1.5;
 }
 
@@ -136,20 +182,20 @@ a[href^='http']:not(footer a, [href^='https://ferez96.com'])::after {
 }
 
 .diagram .owner text {
-  fill: #0f2c30;
+  fill: #172a52;
   font-weight: 600;
 }
 
 .diagram .wire {
   fill: none;
-  stroke: #96cbd4;
+  stroke: #b7e0d9;
   stroke-width: 2;
   stroke-dasharray: 5 7;
   animation: flow 0.9s linear infinite;
 }
 
 .diagram .before .wire {
-  stroke: #f2c6a0;
+  stroke: #f3c3a0;
 }
 
 .diagram .before,

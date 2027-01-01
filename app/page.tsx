@@ -3,7 +3,7 @@ import { OwnershipDiagram } from './components/ownership-diagram'
 import { aiProducts, career, experience, profile } from 'app/data/profile'
 
 const outlineButton =
-  'rounded-lg border border-teal px-4 py-2 font-medium hover:bg-chip'
+  'rounded-lg border border-primary px-4 py-2 font-medium hover:bg-chip'
 
 export default function Page() {
   return (
@@ -14,7 +14,7 @@ export default function Page() {
           <h1 className="mb-4 text-4xl font-semibold leading-tight text-balance sm:text-5xl">
             {profile.name}
           </h1>
-          <p className="max-w-[32rem] text-lg leading-relaxed text-teal sm:text-xl">
+          <p className="max-w-[32rem] text-lg leading-relaxed text-primary sm:text-xl">
             {profile.headline}
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function Page() {
           </p>
           <div className="actions">
             <a
-              className="rounded-lg border border-teal bg-teal px-4 py-2 font-medium text-page hover:opacity-90"
+              className="rounded-lg border border-primary bg-primary px-4 py-2 font-medium text-page hover:opacity-90"
               href={`mailto:${profile.email}`}
             >
               Email
@@ -71,7 +71,7 @@ export default function Page() {
       </section>
 
       {/* Green in both themes, so the text colours are fixed too */}
-      <section className="rounded-2xl bg-green p-6 text-[#12292c] sm:p-10">
+      <section className="rosette rounded-2xl bg-green p-6 text-[#16243f] sm:p-10">
         <h2 className="mb-6 text-2xl font-semibold">AI product I built for myself</h2>
         <ul className="space-y-6">
           {aiProducts.map((product) => (
@@ -80,7 +80,7 @@ export default function Page() {
                 <h3 className="font-mono text-lg font-semibold">
                   {product.href ? (
                     <a
-                      className="underline decoration-2 underline-offset-4 hover:text-[#14595f]"
+                      className="underline decoration-2 underline-offset-4 hover:text-[#24407a]"
                       href={product.href}
                       rel="noopener noreferrer"
                       target="_blank"
@@ -91,7 +91,7 @@ export default function Page() {
                     product.name
                   )}
                 </h3>
-                <p className="text-sm text-[#3a5356]">
+                <p className="text-sm text-[#3c4b62]">
                   {product.stack}
                   {product.href ? '' : ' · private repository'}
                 </p>

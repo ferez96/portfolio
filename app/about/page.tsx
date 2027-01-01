@@ -51,7 +51,7 @@ export default function AboutPage() {
         <h1 className="mb-4 text-4xl font-semibold leading-tight text-balance sm:text-5xl">
           {profile.name}
         </h1>
-        <p className="mb-6 max-w-[40rem] text-lg leading-relaxed text-teal sm:text-xl">{profile.headline}</p>
+        <p className="mb-6 max-w-[40rem] text-lg leading-relaxed text-primary sm:text-xl">{profile.headline}</p>
         <dl className="text-sm space-y-1 text-muted">
           <div>
             <dt className="inline font-medium">Location · </dt>
@@ -157,7 +157,7 @@ export default function AboutPage() {
       <Block title="Experience">
         <div className="space-y-8">
           {experience.map((job) => (
-            <article key={`${job.company}-${job.period}`} className="relative border-l-2 border-aqua pl-6 text-sm before:absolute before:left-[-7px] before:top-1.5 before:h-3 before:w-3 before:rounded-full before:bg-teal">
+            <article key={`${job.company}-${job.period}`} className="relative border-l-2 border-[#8fcfc6] pl-6 text-sm before:absolute before:left-[-7px] before:top-1.5 before:h-3 before:w-3 before:rounded-full before:bg-primary">
               <div className="mb-3">
                 <h3 className="text-lg font-semibold">{job.company}</h3>
                 <p className="text-muted">

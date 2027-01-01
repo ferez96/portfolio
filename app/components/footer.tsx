@@ -19,7 +19,7 @@ function ArrowIcon() {
 }
 
 const linkClass =
-  'flex items-center transition-all hover:text-teal'
+  'flex items-center transition-all hover:text-primary'
 
 export default function Footer() {
   return (

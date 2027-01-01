@@ -22,17 +22,17 @@ export function OwnershipDiagram() {
   const [view, setView] = useState<View>('after')
 
   return (
-    <figure className="diagram rounded-2xl p-5 text-[#e9f4f2] sm:p-6" data-view={view}>
+    <figure className="diagram rosette rounded-2xl p-5 text-[#eaf1f5] sm:p-6" data-view={view}>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="font-medium">Giving shared data one owner</p>
-        <div className="flex gap-1 rounded-full bg-[#15363a] p-1 text-sm" role="group" aria-label="Show the system">
+        <div className="flex gap-1 rounded-full bg-[#203a6b] p-1 text-sm" role="group" aria-label="Show the system">
           {(Object.keys(views) as View[]).map((key) => (
             <button
               key={key}
               type="button"
               aria-pressed={view === key}
               onClick={() => setView(key)}
-              className="cursor-pointer rounded-full px-3 py-1 aria-pressed:bg-green aria-pressed:text-glass"
+              className="cursor-pointer rounded-full px-3 py-1 aria-pressed:bg-green aria-pressed:text-indigo"
             >
               {views[key].button}
             </button>
@@ -65,7 +65,7 @@ export function OwnershipDiagram() {
         <ellipse className="store" cx="390" cy="128" rx="46" ry="14" />
         <text x="390" y="172">data</text>
       </svg>
-      <figcaption className="mt-5 min-h-12 text-sm leading-relaxed text-[#a5c2c1]" aria-live="polite">
+      <figcaption className="mt-5 min-h-12 text-sm leading-relaxed text-[#c0cedb]" aria-live="polite">
         {views[view].text}
       </figcaption>
     </figure>
