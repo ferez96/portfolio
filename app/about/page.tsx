@@ -21,16 +21,26 @@ function SkillBlock({
   items: readonly string[]
 }) {
   return (
-    <div className="mb-6">
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-cyan-800 dark:text-cyan-400/90 mb-2">
-        {title}
-      </h3>
-      <ul className="list-disc pl-5 space-y-1 text-slate-800 dark:text-cyan-50/85">
+    <div>
+      <h3 className="mb-2 text-sm font-medium text-muted">{title}</h3>
+      <ul className="flex flex-wrap gap-2 text-sm">
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item} className="rounded-lg bg-chip px-3 py-1">
+            {item}
+          </li>
         ))}
       </ul>
     </div>
+  )
+}
+
+/** Heading on the left, content on the right; stacked on small screens. */
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="grid gap-x-8 gap-y-4 border-t border-line pt-8 md:grid-cols-[12rem_1fr]">
+      <h2 className="text-xl font-semibold md:sticky md:top-8 md:self-start">{title}</h2>
+      <div className="min-w-0">{children}</div>
+    </section>
   )
 }
 
@@ -38,11 +48,11 @@ export default function AboutPage() {
   return (
     <section className="space-y-12">
       <header>
-        <h1 className="mb-4 text-2xl font-semibold tracking-tighter text-slate-900 dark:text-cyan-50">
+        <h1 className="mb-4 text-4xl font-semibold leading-tight text-balance sm:text-5xl">
           {profile.name}
         </h1>
-        <p className="text-cyan-800/90 dark:text-cyan-300/90 mb-4">{profile.headline}</p>
-        <dl className="text-sm space-y-1 text-slate-700 dark:text-cyan-200/80">
+        <p className="mb-6 max-w-[40rem] text-lg leading-relaxed text-teal sm:text-xl">{profile.headline}</p>
+        <dl className="text-sm space-y-1 text-muted">
           <div>
             <dt className="inline font-medium">Location · </dt>
             <dd className="inline">{profile.location}</dd>
@@ -58,22 +68,16 @@ export default function AboutPage() {
         </dl>
       </header>
 
-      <section>
-        <h2 className="text-lg font-semibold tracking-tight mb-3 text-slate-900 dark:text-cyan-50">
-          Contact
-        </h2>
-        <ul className="text-sm space-y-1">
+      <Block title="Contact">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
           <li>
-            <a
-              className="underline decoration-cyan-400/60 hover:text-cyan-700 dark:hover:text-cyan-200"
-              href={`mailto:${profile.email}`}
-            >
+            <a className="link" href={`mailto:${profile.email}`}>
               {profile.email}
             </a>
           </li>
           <li>
             <a
-              className="underline decoration-cyan-400/60 hover:text-cyan-700 dark:hover:text-cyan-200"
+              className="link"
               href={profile.linkedin}
               rel="noopener noreferrer"
               target="_blank"
@@ -83,7 +87,7 @@ export default function AboutPage() {
           </li>
           <li>
             <a
-              className="underline decoration-cyan-400/60 hover:text-cyan-700 dark:hover:text-cyan-200"
+              className="link"
               href={profile.github}
               rel="noopener noreferrer"
               target="_blank"
@@ -92,79 +96,77 @@ export default function AboutPage() {
             </a>
           </li>
         </ul>
-      </section>
+      </Block>
 
-      <section>
-        <h2 className="text-lg font-semibold tracking-tight mb-3 text-slate-900 dark:text-cyan-50">
-          Education
-        </h2>
+      <Block title="Education">
         {education.map((edu) => (
           <div key={edu.school} className="text-sm">
-            <p className="font-medium text-slate-900 dark:text-cyan-50">{edu.school}</p>
-            <p className="text-cyan-800/85 dark:text-cyan-300/85">
+            <p className="font-medium">{edu.school}</p>
+            <p className="text-muted">
               {edu.degree} · {edu.period}
             </p>
           </div>
         ))}
-      </section>
+      </Block>
 
-      <section>
-        <h2 className="text-lg font-semibold tracking-tight mb-3 text-slate-900 dark:text-cyan-50">
-          Career direction
-        </h2>
-        <p className="text-sm leading-relaxed text-slate-800 dark:text-cyan-50/90 mb-4">
+      <Block title="Career direction">
+        <p className="mb-6 max-w-[38rem] leading-relaxed">
           {career.directionSummary}
         </p>
-        <div className="text-sm space-y-4">
+        <div className="max-w-[33rem] space-y-4 text-sm">
           <div>
-            <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Open to</h3>
-            <p className="text-cyan-800/90 dark:text-cyan-300/85">
+            <h3 className="font-medium mb-1">Open to</h3>
+            <p className="text-muted">
               {career.lookingFor} · {career.workMode} · {career.relocation}
             </p>
           </div>
           <div>
-            <h3 className="font-medium text-slate-900 dark:text-cyan-50 mb-1">Experience & domains</h3>
-            <p className="text-cyan-800/90 dark:text-cyan-300/85">
+            <h3 className="font-medium mb-1">Experience & domains</h3>
+            <p className="text-muted">
               Backend-focused experience: {career.yearsExperienceBackend} years · Domains:{' '}
               {career.domains.join(', ')}
             </p>
           </div>
         </div>
-      </section>
+      </Block>
 
-      <section>
-        <h2 className="text-lg font-semibold tracking-tight mb-4 text-slate-900 dark:text-cyan-50">
-          Skills
-        </h2>
-        <SkillBlock title="Top" items={skills.topSkills} />
-        <SkillBlock title="Spoken languages" items={skills.spokenLanguages} />
-        <SkillBlock title="Programming languages" items={skills.programmingLanguages} />
-        <SkillBlock title="Backend & architecture" items={skills.backendArchitecture} />
-        <SkillBlock title="Protocols" items={skills.protocols} />
-        <SkillBlock title="Datastores" items={skills.datastores} />
-        <SkillBlock title="Messaging" items={skills.messaging} />
-        <SkillBlock title="Cloud & infra" items={skills.cloudInfra} />
-        <SkillBlock title="Observability & ops" items={skills.observabilityOps} />
-        <SkillBlock title="CI/CD & tooling" items={skills.cicdTooling} />
-        <SkillBlock title="Production AI & tooling" items={skills.productionAiAndTooling} />
-      </section>
+      <Block title="Skills">
+        <div className="grid gap-x-8 gap-y-6 lg:grid-cols-2">
+          <SkillBlock title="Top" items={skills.topSkills} />
+          <SkillBlock title="Spoken languages" items={skills.spokenLanguages} />
+          <SkillBlock title="Programming languages" items={skills.programmingLanguages} />
+          <SkillBlock title="Backend & architecture" items={skills.backendArchitecture} />
+          <SkillBlock title="Protocols" items={skills.protocols} />
+          <SkillBlock title="Datastores" items={skills.datastores} />
+          <SkillBlock title="Messaging" items={skills.messaging} />
+          <SkillBlock title="Cloud & infra" items={skills.cloudInfra} />
+          <SkillBlock title="Observability & ops" items={skills.observabilityOps} />
+          <SkillBlock title="CI/CD & tooling" items={skills.cicdTooling} />
+          {/* Full sentences, so a list instead of chips */}
+          <div className="lg:col-span-2">
+            <h3 className="mb-2 text-sm font-medium text-muted">Production AI & tooling</h3>
+            <ul className="list-disc space-y-1 pl-5 text-sm">
+              {skills.productionAiAndTooling.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Block>
 
-      <section>
-        <h2 className="text-lg font-semibold tracking-tight mb-4 text-slate-900 dark:text-cyan-50">
-          Experience
-        </h2>
+      <Block title="Experience">
         <div className="space-y-8">
           {experience.map((job) => (
-            <article key={`${job.company}-${job.period}`} className="text-sm">
-              <div className="flex flex-col gap-0.5 mb-2">
-                <h3 className="font-semibold text-slate-900 dark:text-cyan-50">{job.company}</h3>
-                <p className="text-cyan-800/85 dark:text-cyan-400/85">
+            <article key={`${job.company}-${job.period}`} className="relative border-l-2 border-aqua pl-6 text-sm before:absolute before:left-[-7px] before:top-1.5 before:h-3 before:w-3 before:rounded-full before:bg-teal">
+              <div className="mb-3">
+                <h3 className="text-lg font-semibold">{job.company}</h3>
+                <p className="text-muted">
                   {job.role} · {job.period}
                   {job.location ? ` · ${job.location}` : ''}
                 </p>
               </div>
               {job.highlights && job.highlights.length > 0 && (
-                <ul className="list-disc pl-5 space-y-2 text-slate-800 dark:text-cyan-50/88 leading-relaxed">
+                <ul className="list-disc pl-5 space-y-2 leading-relaxed">
                   {job.highlights.map((h, i) => (
                     <li key={i} className="max-w-[33rem]">{h}</li>
                   ))}
@@ -173,18 +175,15 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-      </section>
+      </Block>
 
-      <section>
-        <h2 className="text-lg font-semibold tracking-tight mb-3 text-slate-900 dark:text-cyan-50">
-          Honors
-        </h2>
-        <ul className="list-disc pl-5 space-y-1 text-sm text-slate-800 dark:text-cyan-50/88">
+      <Block title="Honors">
+        <ul className="list-disc pl-5 space-y-1 text-sm">
           {honors.map((h) => (
             <li key={h}>{h}</li>
           ))}
         </ul>
-      </section>
+      </Block>
     </section>
   )
 }

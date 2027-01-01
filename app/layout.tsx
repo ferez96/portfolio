@@ -1,6 +1,5 @@
 import './global.css'
 import type { Metadata } from 'next'
-import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { Navbar } from './components/nav'
 import { Analytics } from '@vercel/analytics/react'
@@ -49,6 +48,10 @@ const personSchema = {
   sameAs: [profile.github, profile.linkedin],
 }
 
+/** ferez96.com keeps the visitor's choice here. Set before first paint, to avoid a flash. */
+const themeScript =
+  "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}"
+
 const cx = (...classes) => classes.filter(Boolean).join(' ')
 
 export default function RootLayout({
@@ -60,15 +63,17 @@ export default function RootLayout({
     <html
       lang="en"
       className={cx(
-        'min-h-screen',
-        'bg-gradient-to-b from-cyan-50 via-sky-50/90 to-cyan-100/40 text-slate-900',
-        'dark:from-slate-950 dark:via-slate-900 dark:to-cyan-950/30 dark:text-cyan-50',
-        GeistSans.variable,
+        'min-h-screen bg-page text-ink',
         GeistMono.variable
       )}
+      suppressHydrationWarning
     >
-      <body className="antialiased w-[calc(100%-2rem)] max-w-xl mx-auto mt-8">
-        <div className="flex-auto min-w-0 mt-6 flex flex-col px-2 md:px-0">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="antialiased">
+        <div className="glass-edge" aria-hidden="true" />
+        <div className="mx-auto w-[calc(100%-3rem)] max-w-5xl pt-12">
           <Navbar />
           <main>{children}</main>
           <script

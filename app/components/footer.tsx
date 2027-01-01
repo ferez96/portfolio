@@ -19,20 +19,20 @@ function ArrowIcon() {
 }
 
 const linkClass =
-  'flex items-center transition-all hover:text-cyan-700 dark:hover:text-cyan-200'
+  'flex items-center transition-all hover:text-teal'
 
 export default function Footer() {
   return (
-    <footer className="mb-16">
-      <ul className="font-sm mt-8 flex flex-col flex-wrap gap-x-4 gap-y-2 text-cyan-800/90 md:flex-row md:items-center dark:text-cyan-400/80">
+    <footer className="mt-20 border-t border-line pb-12 text-sm text-muted">
+      <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
         <li>
           <a className={linkClass} href={homeUrl}>
-            <p className="h-7">ferez96.com</p>
+            <p>ferez96.com</p>
           </a>
         </li>
         <li>
           <a className={linkClass} href={`mailto:${profile.email}`}>
-            <p className="h-7">email</p>
+            <p>email</p>
           </a>
         </li>
         <li>
@@ -43,7 +43,7 @@ export default function Footer() {
             href={profile.linkedin}
           >
             <ArrowIcon />
-            <p className="ml-2 h-7">linkedin</p>
+            <p className="ml-2">linkedin</p>
           </a>
         </li>
         <li>
@@ -54,7 +54,7 @@ export default function Footer() {
             href={profile.github}
           >
             <ArrowIcon />
-            <p className="ml-2 h-7">github</p>
+            <p className="ml-2">github</p>
           </a>
         </li>
         <li>
@@ -65,11 +65,11 @@ export default function Footer() {
             href={portfolioRepoUrl}
           >
             <ArrowIcon />
-            <p className="ml-2 h-7">site source</p>
+            <p className="ml-2">site source</p>
           </a>
         </li>
       </ul>
-      <p className="mt-8 text-cyan-800/90 dark:text-cyan-500/85">
+      <p className="mt-6">
         © {new Date().getFullYear()} {profile.name}
       </p>
     </footer>

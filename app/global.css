@@ -1,165 +1,148 @@
 @import 'tailwindcss';
 
-::selection {
-  background-color: #22d3ee;
-  color: #0c4a6e;
+/* Same palette as ferez96.com: Aqua Splash #96cbd4 and Healing Green #b7e0d9 on pale
+   stone. Both are too light for text on a light page, so text there uses deep teal. */
+@theme {
+  --color-page: light-dark(#f7f6f4, #0c1b1e);
+  --color-surface: light-dark(#ffffff, #11272a);
+  --color-ink: light-dark(#12292c, #e9f4f2);
+  --color-muted: light-dark(#4a6265, #a5c2c1);
+  --color-teal: light-dark(#14595f, #b7e0d9);
+  --color-line: light-dark(#d3dcda, #28474b);
+  --color-chip: light-dark(#e3f2ef, #15363a);
+  --color-green: #b7e0d9;
+  --color-aqua: #96cbd4;
+  --color-glass: #0f2c30;
+  --font-family-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  ::selection {
-    background-color: #0891b2;
-    color: #ecfeff;
-  }
-}
-
+/* Follows the system, unless the visitor picked a theme on ferez96.com */
 :root {
-  --sh-class: #0e7490;
-  --sh-identifier: #164e63;
-  --sh-sign: #64748b;
-  --sh-string: #0d9488;
-  --sh-keyword: #0891b2;
-  --sh-comment: #94a3b8;
-  --sh-jsxliterals: #0284c7;
-  --sh-property: #0e7490;
-  --sh-entity: #0369a1;
+  color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sh-class: #67e8f9;
-    --sh-identifier: #ecfeff;
-    --sh-keyword: #22d3ee;
-    --sh-string: #5eead4;
-    --sh-sign: #94a3b8;
-    --sh-comment: #64748b;
-    --sh-jsxliterals: #7dd3fc;
-    --sh-property: #a5f3fc;
-    --sh-entity: #bae6fd;
-  }
-  html {
-    color-scheme: dark;
-  }
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
-/* Marks links that leave the site. Footer links already carry an arrow icon. */
-a[href^='http']:not(footer a)::after {
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+::selection {
+  background-color: #b7e0d9;
+  color: #12292c;
+}
+
+:is(a, button):focus-visible {
+  outline: 3px solid light-dark(#2c7a8c, #96cbd4);
+  outline-offset: 3px;
+}
+
+/* Marks links that leave ferez96.com. Footer links already carry an arrow icon. */
+a[href^='http']:not(footer a, [href^='https://ferez96.com'])::after {
   content: '\2060\00a0\2197\fe0e';
   content: '\2060\00a0\2197\fe0e' / ' (external site)';
   font-size: 0.85em;
 }
 
-.prose .anchor {
-  @apply absolute invisible no-underline;
-
-  margin-left: -1em;
-  padding-right: 0.5em;
-  width: 80%;
-  max-width: 700px;
-  cursor: pointer;
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-aqua);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
-.anchor:hover {
-  @apply visible;
+.link:hover {
+  color: var(--color-teal);
+  text-decoration-color: currentColor;
 }
 
-.prose a {
-  @apply underline transition-all decoration-cyan-400/70 dark:decoration-cyan-600/80 underline-offset-2 decoration-[0.1em] text-cyan-800 dark:text-cyan-300 hover:text-cyan-600 dark:hover:text-cyan-200;
+/* Ribbed glass across the top of every page */
+.glass-edge {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.75rem;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent 30% 65%, rgba(20, 89, 95, 0.35)),
+    repeating-linear-gradient(90deg, #dff3f0 0 2px, #b7e0d9 7px, #96cbd4 15px, #5fa9a8 21px, #dff3f0 24px);
 }
 
-.prose .anchor:after {
-  @apply text-cyan-300 dark:text-cyan-700;
-  content: '#';
+/* ---- Ownership diagram on the home page ---- */
+
+.diagram {
+  background:
+    linear-gradient(200deg, rgba(183, 224, 217, 0.16), transparent 45%),
+    repeating-linear-gradient(90deg, rgba(183, 224, 217, 0.07) 0 1px, transparent 1px 1.5rem),
+    var(--color-glass);
 }
 
-.prose *:hover > .anchor {
-  @apply visible;
-}
-
-.prose pre {
-  @apply bg-cyan-950/[0.04] dark:bg-slate-900/90 rounded-lg overflow-x-auto border border-cyan-200/80 dark:border-cyan-900/50 py-2 px-3 text-sm;
-}
-
-.prose code {
-  @apply px-1 py-0.5 rounded-lg;
-}
-
-.prose pre code {
-  @apply p-0;
-  border: initial;
-  line-height: 1.5;
-}
-
-.prose code span {
-  @apply font-medium;
-}
-
-.prose img {
-  /* Don't apply styles to next/image */
-  @apply m-0;
-}
-
-.prose p {
-  @apply my-4 text-slate-800 dark:text-cyan-50/90;
-}
-
-.prose h1 {
-  @apply text-4xl font-medium tracking-tight mt-6 mb-2 text-slate-900 dark:text-cyan-50;
-}
-
-.prose h2 {
-  @apply text-xl font-medium tracking-tight mt-6 mb-2 text-slate-900 dark:text-cyan-50;
-}
-
-.prose h3 {
-  @apply text-xl font-medium tracking-tight mt-6 mb-2 text-slate-900 dark:text-cyan-50;
-}
-
-.prose h4 {
-  @apply text-lg font-medium tracking-tight mt-6 mb-2 text-slate-900 dark:text-cyan-50;
-}
-
-.prose strong {
-  @apply font-medium;
-}
-
-.prose ul {
-  @apply list-disc pl-6;
-}
-
-.prose ol {
-  @apply list-decimal pl-6;
-}
-
-.prose > :first-child {
-  /* Override removing top margin, causing layout shift */
-  margin-top: 1.25em !important;
-  margin-bottom: 1.25em !important;
-}
-
-pre::-webkit-scrollbar {
-  display: none;
-}
-
-pre {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
-/* Remove Safari input shadow on mobile */
-input[type='text'],
-input[type='email'] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-}
-
-table {
+.diagram svg {
   display: block;
-  max-width: fit-content;
-  overflow-x: auto;
-  white-space: nowrap;
+  width: 100%;
+  height: auto;
 }
 
-.title {
-  text-wrap: balance;
+.diagram text {
+  font-family: var(--font-family-mono);
+  font-size: 17px;
+  fill: #e9f4f2;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.diagram rect,
+.diagram .store {
+  fill: #15363a;
+  stroke: #4b7f83;
+  stroke-width: 1.5;
+}
+
+.diagram .owner rect {
+  fill: #b7e0d9;
+  stroke: none;
+}
+
+.diagram .owner text {
+  fill: #0f2c30;
+  font-weight: 600;
+}
+
+.diagram .wire {
+  fill: none;
+  stroke: #96cbd4;
+  stroke-width: 2;
+  stroke-dasharray: 5 7;
+  animation: flow 0.9s linear infinite;
+}
+
+.diagram .before .wire {
+  stroke: #f2c6a0;
+}
+
+.diagram .before,
+.diagram .after {
+  transition: opacity 0.35s ease;
+}
+
+.diagram[data-view='before'] .after,
+.diagram[data-view='after'] .before {
+  opacity: 0;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram .wire {
+    animation: none;
+  }
+
+  .diagram .before,
+  .diagram .after {
+    transition: none;
+  }
 }
